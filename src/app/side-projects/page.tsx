@@ -7,7 +7,7 @@ import { sideProjects } from "@/lib/sideProjects";
 export const metadata: Metadata = {
   title: "Side projects",
   description:
-    "Products built outside client work: Mingalar Tarot, a bilingual English and Burmese tarot app, an open-source Sign-In With Ethereum plugin for WordPress, and a Myanmar and Thai calendar API on the Apify Store.",
+    "Products built outside client work: Mingalar Tarot, a bilingual English and Burmese tarot app, an open-source Sign-In With Ethereum plugin for WordPress, a Myanmar and Thai calendar API, and a Zawgyi to Unicode converter, both on the Apify Store.",
   alternates: { canonical: "/side-projects" },
 };
 
