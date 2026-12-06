@@ -20,8 +20,8 @@ export const site = {
     "Zin Min Khant (Alfred) is a senior software engineer in Bangkok who designs secure, scalable, AI-enabled enterprise systems: identity platforms, legacy modernization, and blockchain-backed compliance.",
   location: "Bangkok, Thailand",
   email: "zinminkhant.alfred@gmail.com",
-  // Set once the domain is live; used for metadataBase and canonical URLs.
-  url: "https://zinminkhant.dev",
+  // Live domain (Netlify); used for metadataBase and canonical URLs.
+  url: "https://zinminkhant.com",
   keywords: [
     "Software Architect Thailand",
     "Senior Software Engineer Thailand",
@@ -69,6 +69,11 @@ export const socials: SocialLink[] = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/zin-min-khant-alfred/",
     handle: "zin-min-khant-alfred",
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@zinminkhant.dev",
+    handle: "@zinminkhant.dev",
   },
   {
     label: "Email",
