@@ -7,7 +7,7 @@ import { sideProjects } from "@/lib/sideProjects";
 export const metadata: Metadata = {
   title: "Side projects",
   description:
-    "Products built outside client work: Mingalar Tarot, a bilingual English and Burmese tarot app, and a Myanmar and Thai calendar API on the Apify Store.",
+    "Products built outside client work: Mingalar Tarot, a bilingual English and Burmese tarot app, an open-source Sign-In With Ethereum plugin for WordPress, and a Myanmar and Thai calendar API on the Apify Store.",
   alternates: { canonical: "/side-projects" },
 };
 
@@ -20,9 +20,9 @@ export default function SideProjectsPage() {
           Products I build and ship on my own.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-          Outside enterprise work, I build small products for Myanmar and Thai
-          audiences end to end: the data, the code, the store listing and the
-          pricing. Both are live and you can try them.
+          Outside enterprise work, I build small products end to end: the data,
+          the code, the store listing and the pricing. Most are for Myanmar and
+          Thai audiences. All are live and you can try them.
         </p>
 
         <div className="mt-14 space-y-8">

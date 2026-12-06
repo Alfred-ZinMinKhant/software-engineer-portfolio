@@ -82,7 +82,7 @@ export default function Image() {
           }}
         >
           <div style={{ display: "flex" }}>Identity · Distributed systems · AI</div>
-          <div style={{ display: "flex", color: brass }}>zinminkhant.dev</div>
+          <div style={{ display: "flex", color: brass }}>zinminkhant.com</div>
         </div>
       </div>
     ),
