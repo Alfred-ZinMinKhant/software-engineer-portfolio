@@ -79,4 +79,25 @@ export const sideProjects: SideProject[] = [
       },
     ],
   },
+  {
+    slug: "zawgyi-unicode-converter",
+    kicker: "Developer API · Apify Actor",
+    name: "Zawgyi ↔ Unicode Converter & Detector",
+    summary:
+      "Burmese text online is a mix of Zawgyi and Unicode. They look the same but are encoded differently, so mixed data breaks search, sorting and AI models. This Actor detects the encoding of each text and converts it in bulk.",
+    points: [
+      "Auto mode converts only the text it detects as Zawgyi and leaves Unicode and English alone; other modes force a conversion, go back to Zawgyi, or only detect.",
+      "Accepts plain texts or whole records: only the chosen field is converted and everything else is returned unchanged.",
+      "Built on Google's open-source myanmar-tools. It passes its reference corpora: 63 of 63 government-text lines and 91 of 91 Universal Declaration of Human Rights lines convert exactly.",
+      "Priced per text on the Apify Store, from $0.50 per 1,000, with a spending limit you set.",
+    ],
+    stack: ["Node.js", "Apify", "myanmar-tools", "Docker", "pay-per-event"],
+    links: [
+      {
+        label: "Open on Apify Store",
+        href: "https://apify.com/zinminkhant/zawgyi-unicode-converter",
+        primary: true,
+      },
+    ],
+  },
 ];
