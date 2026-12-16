@@ -100,4 +100,29 @@ export const sideProjects: SideProject[] = [
       },
     ],
   },
+  {
+    slug: "macstats",
+    kicker: "macOS app · Open source",
+    name: "MacStats",
+    summary:
+      "A native menu bar system monitor for developers. CPU, memory, temperatures, the heaviest processes and the ports your dev servers are listening on, in one small popover.",
+    points: [
+      "Reads temperatures and fan speed from the System Management Controller through a small C layer. No dependencies and no network access.",
+      "Its first CPU temperature was wrong: 64 degrees against the 43 a reference app showed. Comparing the two side by side caught it, and a fixed set of core die sensors replaced the average.",
+      "Lists listening ports with the process that owns each one. The stop button needs two clicks and checks the process id still matches before it sends a signal.",
+      "Not notarized and tested on one Mac, an M2 MacBook Air. The docs say what is unverified: fan reading and every other chip.",
+    ],
+    stack: ["Swift", "SwiftUI", "C", "IOKit", "Mach APIs", "GitHub Actions"],
+    links: [
+      {
+        label: "View on GitHub",
+        href: "https://github.com/Alfred-ZinMinKhant/MacStats",
+        primary: true,
+      },
+      {
+        label: "Architecture and trade-offs",
+        href: "https://github.com/Alfred-ZinMinKhant/MacStats/blob/main/docs/ARCHITECTURE.md",
+      },
+    ],
+  },
 ];
