@@ -123,6 +123,10 @@ export const sideProjects: SideProject[] = [
         label: "Architecture and trade-offs",
         href: "https://github.com/Alfred-ZinMinKhant/MacStats/blob/main/docs/ARCHITECTURE.md",
       },
+      {
+        label: "Sponsor",
+        href: "https://github.com/sponsors/Alfred-ZinMinKhant",
+      },
     ],
   },
 ];
