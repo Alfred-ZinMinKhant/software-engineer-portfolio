@@ -52,7 +52,7 @@ export default async function ArticlePage({
     <div className="py-16 sm:py-24">
       {/* Header */}
       <Container>
-        <SectionLabel index="04">Article</SectionLabel>
+        <SectionLabel index="03">Article</SectionLabel>
         <h1 className="mt-6 max-w-3xl font-display text-3xl font-medium leading-[1.1] tracking-tight text-text sm:text-5xl">
           {article.title}
         </h1>

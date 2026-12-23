@@ -16,7 +16,7 @@ export default function ExperiencePage() {
     <div className="py-16 sm:py-24">
       {/* Header */}
       <Container>
-        <SectionLabel index="05">Experience</SectionLabel>
+        <SectionLabel index="04">Experience</SectionLabel>
         <h1 className="mt-6 max-w-3xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-text sm:text-6xl">
           Seven years of owning the result.
         </h1>

@@ -75,15 +75,15 @@ export type Article = {
 export const articles: Article[] = [
   {
     slug: "migrating-a-live-backend-from-django-to-node",
-    title: "Migrating a live backend from Django to Node without downtime",
-    deck: "How a labor-rights platform serving 500,000+ workers moved from Python to TypeScript one endpoint at a time, with no big-bang rewrite and no cutover night.",
+    title: "Migrating a live backend from Django to Node in stages",
+    deck: "How a labor-rights platform covering 500,000+ workers is moving from Python to TypeScript one endpoint at a time, with no big-bang rewrite and no cutover night.",
     date: "2026-07-04",
     readMinutes: 8,
     evidenceSlug: "cascade",
     evidenceLabel: "Cascade",
     tags: ["Legacy modernization", "Strangler-fig", "Node.js", "Sequelize"],
     standfirst:
-      "The safest way to replace a running backend is to not replace it all at once. This is the reasoning behind Cascade: a Node and TypeScript system that grew up beside a live Django platform, shared its database, and took over one responsibility at a time.",
+      "The safest way to replace a running backend is to not replace it all at once. This is the reasoning behind Cascade: a Node and TypeScript system that grew up beside a live Django platform, shares its database, and is taking over one responsibility at a time. The migration is still in progress as of December 2026.",
     metric: {
       value: "0",
       label: "data migrations to run two backends at once",
@@ -183,10 +183,10 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: "What \"without downtime\" actually means",
+        heading: "What \"no cutover night\" actually means",
         body: [
-          "It does not mean nothing ever failed. It means there was never a cutover event. Endpoints moved from Django to Node incrementally, backed by the same data, so at every point the platform was fully running on some mix of old and new. There was no night when the old system was switched off and the new one switched on, which is the single most dangerous moment in any migration and the one this design never has to schedule.",
-          "The cost is honesty about the in-between. For as long as the migration runs, you are operating two backends in the same language footprint of your team's attention, keeping their behavior consistent, and carrying the reconciliation work that keeps their shared data coherent. Strangler-fig trades a short, terrifying cutover for a long, manageable coexistence. For a system half a million people depend on, that is the right trade.",
+          "It does not mean nothing ever failed. It means there is no single cutover event. Endpoints move from Django to Node incrementally, backed by the same data, so the platform keeps running on some mix of old and new. The last step is making the old system read-only, once its remaining screens have moved. There is no night when the old system is switched off and the new one switched on, which is the single most dangerous moment in any migration and the one this design never has to schedule.",
+          "The cost is the time in between. For as long as the migration runs, your team is operating two backends, keeping their behavior consistent, and carrying the reconciliation work that keeps their shared data coherent. Strangler-fig trades a short, terrifying cutover for a long, manageable coexistence. For a platform that real remediation work depends on, that is the right trade.",
         ],
         pull: "Strangler-fig trades a short, terrifying cutover for a long, manageable coexistence.",
       },
@@ -199,7 +199,7 @@ export const articles: Article[] = [
       },
     ],
     closingLine:
-      "A good migration is not measured by how fast it finishes. It is measured by the fact that nobody outside the team ever had to know it was happening.",
+      "A good migration is not measured by how fast it finishes. It is measured by how little anyone outside the team has to notice it.",
   },
 ];
 

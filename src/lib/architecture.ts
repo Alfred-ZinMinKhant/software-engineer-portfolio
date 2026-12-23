@@ -1,6 +1,6 @@
 // The architecture knowledge base, organized as a topic map. Each topic is a
 // real area of system-design judgment, anchored to the flagship that
-// demonstrates it. Written deep-dives are in progress; until one is published,
+// demonstrates it. Until a topic has a written deep-dive,
 // a topic points to the case study where the decision actually shows up, so
 // nothing here is an empty promise.
 
@@ -82,7 +82,7 @@ export const archGroups: { label: string; topics: ArchTopic[] }[] = [
       {
         title: "Response encryption and key custody",
         summary:
-          "Encrypting sensitive payloads with AES-256-GCM, and being honest about where the keys should live.",
+          "Encrypting sensitive payloads with AES-256-GCM, and deciding where the keys should live.",
         evidenceSlug: "booppa",
         evidenceLabel: "Booppa",
       },
@@ -120,9 +120,9 @@ export const archGroups: { label: string; topics: ArchTopic[] }[] = [
       {
         title: "Query consolidation",
         summary:
-          "Replacing dozens of per-category aggregate queries with conditional aggregation pushed into the database.",
-        evidenceSlug: "ilm-server-2",
-        evidenceLabel: "ILM Platform",
+          "Replacing a separate query for each worker total with one query when the dashboard moved off Django.",
+        evidenceSlug: "cascade",
+        evidenceLabel: "Cascade",
       },
       {
         title: "Modeling operational reality relationally",

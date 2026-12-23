@@ -64,7 +64,7 @@ const personJsonLd = {
   "@type": "Person",
   name: site.name,
   alternateName: site.alias,
-  jobTitle: site.role,
+  jobTitle: site.jobTitle,
   description: site.description,
   email: `mailto:${site.email}`,
   url: site.url,

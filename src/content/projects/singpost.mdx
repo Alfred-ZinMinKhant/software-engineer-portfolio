@@ -12,7 +12,7 @@ Singapore Post wanted residents to give structured feedback on the actual person
 - The public must never browse or enumerate staff. They should only ever see the one postman who serves the postal code they entered.
 - Submissions come from the open internet, so the system needs spam and abuse protection without putting friction on a genuine resident.
 
-There was also a modernization constraint. The previous platform had been built by an outside partner who stopped supporting it and never handed over full access. The brief was therefore to rebuild the capability on a system the client owns and can run themselves, reconstructing the data model and the resident-facing flow as the sole developer.
+There was also a constraint: the previous platform was not accessible. The brief was to rebuild the capability on a system the client owns and can run themselves, reconstructing the data model and the resident-facing flow.
 
 ## Architecture
 
@@ -55,11 +55,11 @@ PHP and WordPress (a hand-written custom theme, no page builder), a custom InnoD
 
 ## Trade-offs and security
 
-The honest review of my own code is part of why this earns a place rather than reading as a brochure site. The reCAPTCHA secret belongs in an environment variable rather than in source, and the public routes lean on reCAPTCHA without rate limiting, which I would add. Schema creation and rewrite-rule flushing should happen on theme activation rather than on every page load. Standardizing on a single database access path, rather than mixing `$wpdb` with a separate PDO connection, would be the maintainability win. Naming these is stronger than hiding them.
+WordPress was the client's platform, so the relational model had to live inside it. Custom tables gave proper foreign keys and indexed lookups, at the cost of keeping them in step with the WordPress admin screens. The public form stays open to anyone without an account, which keeps it easy for residents and puts the burden of abuse protection on the server.
 
 ## Scale
 
-The system carried thousands of operational records across postmen, beats, and postal-code mappings. That volume is what justified the indexed relational schema and the CSV bulk import; hand entry at that scale is not viable. Usage numbers such as visitor or feedback volume are not claimed, since none are verifiable from the code.
+The system carried thousands of operational records across postmen, beats, and postal-code mappings. That volume is what justified the indexed relational schema and the CSV bulk import; hand entry at that scale is not viable.
 
 ## What I learned
 

@@ -22,7 +22,7 @@ Five flagship systems, in narrative order:
 | **ILM Platform** | Enterprise Django/DRF backend and dashboard powering labor-rights monitoring and worker-grievance remediation across Southeast Asian supply chains. |
 | **SingPost MyPostman** | Resident-feedback platform for Singapore Post built as a relational application on WordPress: a resolution engine, not a contact form. |
 
-Alongside the case studies: ADR-style architecture deep-dives (Context, Decision, options considered, what it bought, what it cost, when to revisit), an experience timeline, a philosophy page, and an embedded resume. Two paired narratives run through the flagships: greenfield "architect and built the whole product" (Booppa) and brownfield "led a re-platform at scale" (Cascade).
+Alongside the case studies: ADR-style architecture deep-dives (Context, Decision, options considered, what it bought, what it cost, when to revisit), the principles behind them, an experience timeline, and an embedded resume. Two paired narratives run through the flagships: greenfield "architect and built the whole product" (Booppa) and brownfield "led a re-platform at scale" (Cascade).
 
 ## Stack
 

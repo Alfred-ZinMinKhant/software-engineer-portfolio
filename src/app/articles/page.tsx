@@ -20,41 +20,18 @@ const fmtDate = (iso: string) =>
 		timeZone: "UTC",
 	});
 
-// Planned series, drawn from real work. Listed as forthcoming, never as
-// published. Nothing here pretends to be a finished article.
-const planned = [
-	{
-		title:
-			"Designing Single Sign-On for Three Products Without a Shared Database",
-		note: "Identity federation through metadata, and why the gateway stays stateless.",
-	},
-	{
-		title: "Designing Reliable JWKS Rotation Without Breaking Authentication",
-		note: "Caching public keys with a TTL and a forced-refresh fallback.",
-	},
-	{
-		title: "Evidence Buyers Can Verify Without Trusting the Platform",
-		note: "Content hashing, hash-chained logs, and on-chain anchoring.",
-	},
-	{
-		title: "Keeping PII Out of AI Systems by Default",
-		note: "Treating provider calls as untrusted by default.",
-	},
-];
-
 export default function ArticlesPage() {
 	return (
 		<div className="py-16 sm:py-24">
 			<Container>
-				<SectionLabel index="04">Articles</SectionLabel>
+				<SectionLabel index="03">Articles</SectionLabel>
 				<h1 className="mt-6 max-w-3xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-text sm:text-6xl">
 					Writing that teaches the decision, not the tool.
 				</h1>
 				<p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
 					Each piece takes one real decision from the work and teaches it: what
 					the problem was, why it was hard, the trade-off I made, and what I
-					would change. The first is published; the rest are in progress, and
-					until they land the case studies carry the full detail.
+					would change. The case studies cover the rest of the work.
 				</p>
 			</Container>
 
@@ -94,21 +71,7 @@ export default function ArticlesPage() {
 			</Container>
 
 			<Container className="mt-16">
-				<div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
-					<SectionLabel>Planned</SectionLabel>
-					<ul className="mt-6 divide-y divide-line-soft">
-						{planned.map((p) => (
-							<li key={p.title} className="py-4 first:pt-0 last:pb-0">
-								<p className="font-display text-lg text-text">{p.title}</p>
-								<p className="mt-1 text-sm leading-relaxed text-muted">
-									{p.note}
-								</p>
-							</li>
-						))}
-					</ul>
-				</div>
-
-				<div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-3">
+				<div className="flex flex-wrap items-center gap-x-3 gap-y-3">
 					<Button href="/projects">
 						Read the case studies
 					</Button>

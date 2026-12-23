@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 // Topics I can speak to from systems I have actually built. No fabricated
 // past engagements; this page is an open invitation, stated plainly.
 const topics = [
-  "Migrating a live production backend with no downtime",
+  "Migrating a live production backend one endpoint at a time",
   "Centralized identity for products that share no database",
   "Token security: RS256, JWKS, and key rotation in practice",
   "Building tamper-evident systems with on-chain anchoring",

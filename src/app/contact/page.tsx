@@ -6,7 +6,7 @@ import { site, socials } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Zin Min Khant (Alfred), senior software engineer in Bangkok. Email, LinkedIn, GitHub, and resume.",
+    "Get in touch with Zin Min Khant (Alfred), software engineer in Bangkok. Email, LinkedIn, GitHub, and resume.",
   alternates: { canonical: "/contact" },
 };
 
@@ -29,7 +29,7 @@ export default function ContactPage() {
   return (
     <div className="py-16 sm:py-24">
       <Container>
-        <SectionLabel index="07">Contact</SectionLabel>
+        <SectionLabel index="06">Contact</SectionLabel>
         <h1 className="mt-6 max-w-3xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-text sm:text-6xl">
           Let&rsquo;s talk about the system you&rsquo;re building.
         </h1>

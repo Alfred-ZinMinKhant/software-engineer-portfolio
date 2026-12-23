@@ -17,7 +17,7 @@ import { flagships } from "@/lib/projects";
 // competing here at the wrong grain.
 const headlineMetrics = [
   { value: "7+", label: "years building software" },
-  { value: "5", label: "flagship systems designed" },
+  { value: "5", label: "systems designed or helped build" },
   { value: "3", label: "enterprise products shipped" },
   { value: "2×", label: "Employee of the Year" },
 ];
@@ -40,7 +40,7 @@ export default function Home() {
             {site.tagline}
           </h1>
           <p className="mt-6 max-w-3xl text-xl font-medium leading-snug text-text sm:text-2xl">
-            {site.title} specializing in {site.focus}.
+            {site.title}.
           </p>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
             I am {site.name} ({site.alias}), based in {site.location}. I design and
@@ -107,9 +107,7 @@ export default function Home() {
               The titles came anyway. I was a senior engineer through the 2021
               crisis in Myanmar, led a team in Singapore, and now set technical
               direction on a small team in Bangkok. The degree finished in 2024,
-              years after the senior work began. I do not think that order was a
-              setback. It is why I trust judgment that has been tested over
-              credentials that have not.
+              years after the senior work began.
             </p>
             <p>
               What I care about now is the same thing I cared about with that

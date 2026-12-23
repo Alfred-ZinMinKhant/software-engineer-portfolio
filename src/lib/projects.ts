@@ -24,8 +24,9 @@ export type Project = {
   problem: string;
   tier: ProjectTier;
   // Ordering within a tier (lower renders first).
-  order: number;
-  role: string;
+  order: number;  role: string;
+  // The 20-second version, shown at the top of the case study.
+  brief?: { problem: string; part: string; result: string };
   stack: string[];
   metrics: ProjectMetric[];
   // External live URL, when one exists and is safe to link.
@@ -38,14 +39,21 @@ export const flagships: Project[] = [
   {
     slug: "cascade",
     name: "Cascade",
-    kicker: "Issara Institute · Led the backend re-platform",
+    kicker: "Issara Institute · Leading the migration from Django",
     summary:
       "Modernized analytics and engagement product for a labor-rights platform, re-platformed from Python/Django to Node and TypeScript.",
     problem:
-      "Ship a modern product over a live legacy system without a risky big-bang rewrite. A strangler-fig backend reads the legacy databases while owning a new primary database for net-new features.",
+      "Ship a modern product over a live legacy system without a risky big-bang rewrite. A strangler-fig backend shares the legacy databases while owning a new primary database for net-new features.",
     tier: "flagship",
     order: 1,
     role: "Backend architecture, authentication and security, modern frontend",
+    brief: {
+      problem:
+        "The legacy Django platform was hard to extend, but remediation work depended on it, so it could not simply be switched off.",
+      part: "I lead the move to Node and TypeScript, own authentication and security, and planned the final migration for a team of four developers, including me.",
+      result:
+        "In progress. Cascade runs beside the old system, reads and writes its data, and is taking over the remaining screens.",
+    },
     stack: [
       "Node.js",
       "TypeScript",
@@ -58,7 +66,7 @@ export const flagships: Project[] = [
     ],
     metrics: [
       { value: "39", label: "API route modules" },
-      { value: "3", label: "databases (1 primary, 2 read-only legacy)" },
+      { value: "3", label: "databases (1 primary, 2 legacy)" },
       { value: "500,000+", label: "workers in the domain" },
     ],
     verified: true,
@@ -74,6 +82,13 @@ export const flagships: Project[] = [
     tier: "flagship",
     order: 2,
     role: "Architect and full-stack technical lead (solo)",
+    brief: {
+      problem:
+        "A PDF that says \"we passed the audit\" is easy to forge, so buyers cannot rely on it.",
+      part: "I designed and built the whole product as the only engineer: backend, frontend, smart contract, AI, payments, and hosting.",
+      result:
+        "A live product where a buyer can check a document's content, history, and timestamp without having to trust Booppa.",
+    },
     stack: [
       "FastAPI",
       "PostgreSQL",
@@ -96,7 +111,7 @@ export const flagships: Project[] = [
   {
     slug: "issara-authorizer",
     name: "Issara Authorizer",
-    kicker: "Issara Institute · Identity keystone",
+    kicker: "Issara Institute · Central sign-on",
     summary:
       "Centralized authentication and identity-federation gateway providing OAuth2/OIDC single sign-on across Golden Dreams, ILM, and Cascade.",
     problem:
@@ -104,6 +119,13 @@ export const flagships: Project[] = [
     tier: "flagship",
     order: 3,
     role: "Architecture, backend, auth and security (collaborative team)",
+    brief: {
+      problem:
+        "Three products each had their own login and their own record of the same person.",
+      part: "I worked on the architecture, backend, and security as part of a team.",
+      result:
+        "Three products share one login, and a user can sign out of all their other sessions from one place.",
+    },
     stack: [
       "Python 3",
       "Flask 3",
@@ -131,6 +153,13 @@ export const flagships: Project[] = [
     tier: "flagship",
     order: 4,
     role: "Backend and API architecture, auth and security, frontend",
+    brief: {
+      problem:
+        "Worker reports arrive in many languages and have to become cases that can be tracked, fixed, and reported on.",
+      part: "I owned backend and API architecture, authentication and security, and built the React dashboard.",
+      result:
+        "Single sign-on rolled out beside the old login, so no type of organization lost access during the change.",
+    },
     stack: [
       "Django",
       "DRF",
@@ -158,6 +187,13 @@ export const flagships: Project[] = [
     tier: "flagship",
     order: 5,
     role: "Sole developer: data model, public flow, and admin CMS end to end",
+    brief: {
+      problem:
+        "Residents know their address, not the name of the person who delivers their mail.",
+      part: "I was the only developer: data model, public site, and admin tools.",
+      result:
+        "A resident enters a postal code and can rate the one postman who serves it. Staff can bulk-load route data themselves.",
+    },
     stack: [
       "PHP",
       "WordPress",
@@ -183,7 +219,7 @@ export const clientWeb: Project[] = [
     name: "M-Vista",
     kicker: "Wunderfauks · Headless CMS architecture",
     summary:
-      "Headless WordPress (ACF Pro) feeding a decoupled Next.js frontend. A real decoupled-CMS architecture, framed in architect terms.",
+      "Headless WordPress (ACF Pro) feeding a decoupled Next.js frontend. Editors keep WordPress; the public site runs separately.",
     problem:
       "Decouple content authoring from delivery so editors keep WordPress while the public site renders as a fast client-side application.",
     tier: "client-web",

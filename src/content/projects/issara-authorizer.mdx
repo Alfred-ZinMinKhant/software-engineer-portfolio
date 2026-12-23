@@ -2,7 +2,7 @@
 
 Issara Authorizer is the central identity layer for the Issara Institute's multi-product platform. Instead of each product (Golden Dreams, ILM, Cascade) implementing its own login, this service provides one OAuth2 and OIDC sign-on surface through WorkOS AuthKit, then performs identity federation and enrichment: it authenticates the user once, fetches that user's product-specific profile from each downstream CMS, merges them into a single authorization payload, and correlates the identities back into WorkOS metadata so every product shares one notion of who a user is.
 
-It is stateless and serverless, a Flask app deployed as an AWS Lambda function through CDK, with a multi-account CI/CD pipeline. It is the keystone that explains why WorkOS authentication appears consistently across every other system in this portfolio.
+It is stateless and serverless, a Flask app deployed as an AWS Lambda function through CDK, with a multi-account CI/CD pipeline. ILM and Cascade both rely on it for sign-on.
 
 ## The business problem
 
@@ -26,7 +26,7 @@ The need was one gateway that signs a user in once, reconciles their identity ac
 
 ### Token verification (the security core)
 
-Protected requests are verified with RS256 against the WorkOS JWKS, with issuer validation reconstructed from the client ID. The unsigned decode used only to display token expiry is kept separate from the signature-verified decode that authorizes requests, a subtle but correct security boundary.
+Protected requests are verified with RS256 against the WorkOS JWKS, with issuer validation reconstructed from the client ID. The unsigned decode used only to display token expiry is kept separate from the signature-verified decode that authorizes requests.
 
 ### Centralized session management
 
@@ -52,7 +52,7 @@ Python 3, Flask 3, WorkOS AuthKit (OAuth2 and OIDC), PyJWT with `PyJWKClient` (R
 
 ## Trade-offs and security
 
-The gateway sits on the login critical path, which is the deliberate cost of centralizing identity. Statelessness and graceful degradation are the answer: the service holds no session state of its own, and a downstream outage produces partial identity rather than a failed login. The honest next steps from a code review are caching JWKS with a TTL (the other Issara services already do this) and parallelizing the downstream profile calls to roughly halve callback latency.
+The gateway sits on the login critical path, which is the deliberate cost of centralizing identity. Statelessness and graceful degradation are the answer: the service holds no session state of its own, and a downstream outage produces partial identity rather than a failed login. The other cost is latency, because each login waits for the product profiles it needs.
 
 ## Scale
 
@@ -60,4 +60,4 @@ Three products federated behind one stateless sign-on surface, across two AWS ac
 
 ## What I learned
 
-Designing a service that several teams depend on raises the bar on two things at once: availability and backward-compatible identity contracts. Every product trusts this gateway for auth, so statelessness and graceful degradation were not optimizations but requirements, chosen so the keystone could never become the single point that brings the platform down.
+Designing a service that several teams depend on raises the bar on two things at once: availability and backward-compatible identity contracts. Every product trusts this gateway for auth, so statelessness and graceful degradation were not optimizations but requirements, chosen so the gateway could not become the single point that brings the platform down.

@@ -9,14 +9,14 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "The resume of Zin Min Khant (Alfred), senior software engineer: identity platforms, legacy modernization, and AI-enabled enterprise systems. Read online or download the PDF.",
+    "The resume of Zin Min Khant (Alfred), software engineer focused on backend and identity: identity platforms, legacy modernization, and AI-enabled enterprise systems. Read online or download the PDF.",
   alternates: { canonical: "/resume" },
 };
 
 const resumePdf = "/Zin-Min-Khant-Resume.pdf";
 
 const summary =
-  "Senior software engineer with 7+ years across backend architecture, authentication and identity platforms, cloud infrastructure, blockchain, and AI integration. I led a re-build of a labor-rights platform's backend from Django to Node and TypeScript while it served 500,000+ workers, built a centralized OIDC sign-on gateway used by three products, and designed and shipped a blockchain-and-AI compliance SaaS on my own.";
+  "Software engineer with 7+ years across backend architecture, authentication and identity platforms, cloud infrastructure, blockchain, and AI integration. I lead the ongoing move from Django to Node and TypeScript of a labor-rights platform that covers 500,000+ workers. I also built a centralized OIDC sign-on gateway used by three products, and designed and shipped a blockchain-and-AI compliance SaaS on my own.";
 
 export default function ResumePage() {
   return (
@@ -25,7 +25,7 @@ export default function ResumePage() {
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <SectionLabel index="06">Resume</SectionLabel>
+            <SectionLabel index="05">Resume</SectionLabel>
             <h1 className="mt-6 font-display text-4xl font-medium leading-[1.05] tracking-tight text-text sm:text-6xl">
               {site.name}
             </h1>

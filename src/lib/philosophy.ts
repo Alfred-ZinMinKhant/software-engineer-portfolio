@@ -48,9 +48,9 @@ export const principles: Principle[] = [
   {
     title: "Measure before you optimize",
     thesis: "Guessing where the cost is wastes the effort and usually moves it somewhere worse.",
-    body: "A dashboard over a large schema was slow because it issued a separate aggregate query per category, not because the database was underpowered. The fix was to push conditional aggregation down into a single query and serve the read path with HTTP caching, once the actual cost was visible. I would rather spend an hour confirming where the time goes than a day optimizing a path that was never the bottleneck.",
-    evidenceSlug: "ilm-server-2",
-    evidenceLabel: "ILM Platform",
+    body: "The workplace dashboard in ILM ran a separate database query for each worker total: one for men, one for women, and one for each nationality. In Cascade, those totals come from a single query. I would rather spend an hour confirming where the time goes than a day optimizing a path that was never the bottleneck.",
+    evidenceSlug: "cascade",
+    evidenceLabel: "Cascade",
   },
   {
     title: "Technology serves the problem, not the resume",

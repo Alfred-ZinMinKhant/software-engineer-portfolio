@@ -67,27 +67,13 @@ export const timeline: TimelineEntry[] = [
     title: "Full Stack Developer, Tech & Innovation",
     org: "Issara Institute, Bangkok",
     summary:
-      "On a three-person engineering team, I set technical direction, run design reviews, and mentor the other two developers across three enterprise products: ILM, Cascade, and the Issara Authorizer identity gateway. Alongside this I architected and built Booppa, a blockchain-backed compliance SaaS, as a freelance technical lead.",
+      "On a small engineering team, I set technical direction and run design reviews across three enterprise products: ILM, Cascade, and the Issara Authorizer identity gateway. I also planned and lead the migration of the legacy Django backend into Cascade. Alongside this I architected and built Booppa, a blockchain-backed compliance SaaS, as a freelance technical lead.",
     highlights: [
-      "Set technical direction and run design reviews for a 3-person team",
+      "Lead a four-developer migration from Django to Node.js and TypeScript",
       "Owned identity, backend architecture, and legacy modernization across 3 products",
       "Architected Booppa, a compliance SaaS, solo as freelance technical lead",
     ],
     stack: ["Node.js", "TypeScript", "Python", "Django", "PostgreSQL", "WorkOS", "AWS"],
-  },
-  {
-    marker: "2026",
-    period: "From Aug 2026",
-    title: "MSc Computer Science & Software Engineering",
-    org: "Asian Institute of Technology",
-    summary:
-      "Incoming for a master's that formalizes the systems work I have been doing in practice, with research interests in identity, distributed systems, and AI in enterprise software.",
-    highlights: [
-      "Deepen the theory behind the systems I already build",
-      "Research interests: identity, distributed systems, AI in production",
-    ],
-    stack: [],
-    future: true,
   },
   {
     marker: "Next",

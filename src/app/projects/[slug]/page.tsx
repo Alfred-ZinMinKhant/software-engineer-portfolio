@@ -76,9 +76,24 @@ export default async function CaseStudyPage({
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
             {project.summary}
-          </p>
+          </p>          {project.brief && (
+            <dl className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-3">
+              {(
+                [
+                  ["Problem", project.brief.problem],
+                  ["My part", project.brief.part],
+                  ["Result", project.brief.result],
+                ] as const
+              ).map(([label, body]) => (
+                <div key={label}>
+                  <dt className="doc-label">{label}</dt>
+                  <dd className="mt-2 leading-relaxed text-text">{body}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
-          <dl className="mt-8 grid gap-x-8 gap-y-5 border-y border-line-soft py-6 sm:grid-cols-2">
+          <dl className="mt-10 grid gap-x-8 gap-y-5 border-y border-line-soft py-6 sm:grid-cols-2">
             <div>
               <dt className="doc-label">Role</dt>
               <dd className="mt-2 text-sm leading-relaxed text-text">

@@ -4,27 +4,28 @@
 export const site = {
   name: "Zin Min Khant",
   alias: "Alfred",
-  // Title descriptor for metadata, the tab title, and the Nav subtitle. The
-  // verifiable current title; architecture is framed as the practice, never as
-  // a claimed title. Never "web developer".
-  role: "Senior Software Engineer",
+  // Short descriptor for metadata, the tab title, and the Nav subtitle. Not an
+  // employer title. Never "web developer".
+  role: "Software Engineer, Backend & Identity",
+  // Short form for the nav bar, where the full descriptor wraps.
+  navRole: "Software Engineer",
+  // Official title at the current employer, used in structured data.
+  jobTitle: "Full Stack Developer",
   // Mission line: the hero headline. Emphasizes what he builds over any title,
   // so it stays accurate as the title changes over time.
-  tagline: "Designing secure, scalable, AI-enabled enterprise systems.",
-  // Honest current title plus discipline focus. Sits under the mission in the
+  tagline:
+    "I move live systems off old platforms and give their products one secure login.",
+  // Headline description, not an employer title. Sits under the mission in the
   // hero as the supporting line, evidence of capability, not a label.
-  title: "Senior Software Engineer",
-  focus:
-    "software architecture, backend engineering, identity, and distributed systems",
-  description:
-    "Zin Min Khant (Alfred) is a senior software engineer in Bangkok who designs secure, scalable, AI-enabled enterprise systems: identity platforms, legacy modernization, and blockchain-backed compliance.",
+  title: "Software engineer focused on backend and identity",  description:
+    "Zin Min Khant (Alfred) is a software engineer in Bangkok focused on backend and identity. He designs secure, scalable, AI-enabled enterprise systems: identity platforms, legacy modernization, and blockchain-backed compliance.",
   location: "Bangkok, Thailand",
   email: "zinminkhant.alfred@gmail.com",
   // Live domain (Netlify); used for metadataBase and canonical URLs.
   url: "https://zinminkhant.com",
   keywords: [
     "Software Architect Thailand",
-    "Senior Software Engineer Thailand",
+    "Software Engineer Thailand",
     "Backend Engineer Thailand",
     "Node.js Architect",
     "Identity Platform Engineer",
@@ -35,14 +36,13 @@ export const site = {
 
 export type NavItem = { label: string; href: string };
 
-// Primary navigation (top chrome + mobile menu). Seven items keeps the desktop
+// Primary navigation (top chrome + mobile menu). Six items keep the desktop
 // bar uncrowded at the md breakpoint. Speaking and Resume are reachable from
 // page buttons and the footer, so they are not here.
 export const nav: NavItem[] = [
   { label: "Projects", href: "/projects" },
   { label: "Side projects", href: "/side-projects" },
   { label: "Architecture", href: "/architecture" },
-  { label: "Philosophy", href: "/philosophy" },
   { label: "Articles", href: "/articles" },
   { label: "Experience", href: "/experience" },
   { label: "Contact", href: "/contact" },

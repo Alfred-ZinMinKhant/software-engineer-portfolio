@@ -8,7 +8,7 @@ import { flagships, clientWeb } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Five flagship systems designed and built across identity, legacy modernization, blockchain-backed compliance, and enterprise backend architecture, plus a tier of agency delivery work.",
+    "Five systems I designed or helped build across identity, legacy modernization, blockchain-backed compliance, and enterprise backend architecture, plus a tier of agency delivery work.",
   alternates: { canonical: "/projects" },
 };
 
@@ -22,12 +22,11 @@ export default function ProjectsPage() {
       <Container>
         <SectionLabel index="01">Selected work</SectionLabel>
         <h1 className="mt-6 max-w-3xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-text sm:text-6xl">
-          Systems I designed, and the trade-offs behind them.
+          Systems I designed or helped build, and the trade-offs behind them.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           Each flagship is a full case study: the problem, why it was hard, the
-          architecture, the trade-offs, and what I would change. The agency tier
-          below is real product work, kept in proportion.
+          architecture, the trade-offs, and what I would change. Client work from my agency years is listed below.
         </p>
       </Container>
 
@@ -54,9 +53,7 @@ export default function ProjectsPage() {
       <Container as="section" className="mt-20">
         <SectionLabel>Agency delivery</SectionLabel>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-          Client builds from my time at Wunderfauks in Singapore. Real
-          full-stack delivery, listed for completeness and kept below the
-          flagship work.
+          Client builds from my time at Wunderfauks in Singapore. I worked on these as part of the agency team.
         </p>
         <ul className="mt-8 divide-y divide-line-soft border-y border-line-soft">
           {agency.map((project) => {

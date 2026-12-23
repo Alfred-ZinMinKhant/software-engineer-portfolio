@@ -45,7 +45,7 @@ Python 3.8, Django 3.2 LTS, Django REST Framework, WorkOS AuthKit with SimpleJWT
 
 ## Trade-offs and security
 
-The clearest engineering-improvement story is the dashboard endpoint, which originally fired dozens of independent aggregate queries (one per gender, nationality, and KPI category) and computed closure time in Python by iterating every closed case. Consolidating into conditional aggregation and pushing closure-time computation into the database cuts query volume and per-request work. Framed as a design optimization rather than a numeric claim, it is the honest performance narrative for the system.
+ILM's workplace dashboard runs a separate query for each worker total and works out case closure time in Python, one closed case at a time. In Cascade, which is replacing it, the worker totals come from a single query.
 
 ## Scale
 

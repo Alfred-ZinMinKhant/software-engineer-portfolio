@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   // /go/tiktok/:post    -> per-post link, e.g. /go/tiktok/homeserver-01
   async redirects() {
     return [
+      // Philosophy was merged into the architecture page.
+      { source: "/philosophy", destination: "/architecture#principles", permanent: true },
       {
         source: "/go/tiktok",
         destination: "/?utm_source=tiktok&utm_medium=social&utm_campaign=bio",

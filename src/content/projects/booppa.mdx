@@ -12,7 +12,7 @@ Booppa's answer is to make every piece of evidence independently verifiable and 
 
 ## Architecture
 
-### The evidence core (the differentiator)
+### The evidence core
 
 1. **Scan.** A Celery task fetches the target's headers, privacy policy, and cookies (httpx and Playwright), scores 11 PDPA dimensions, and runs AI classifiers, with PII redacted before any external model call.
 2. **Generate.** ReportLab renders a structured evidence PDF, uploaded to S3 with presigned access.
@@ -24,11 +24,11 @@ Booppa's answer is to make every piece of evidence independently verifiable and 
 
 FastAPI with a dual-mount router, typed JWTs (access, refresh, admin, reset), bcrypt, SAML SSO, and rate limiting. Celery on Redis runs two queues (heavy report and anchor work separated from side effects) and about 14 scheduled jobs through embedded Beat. Multi-tenancy uses organizations, members, and a self-referential parent for subsidiaries.
 
-The Stripe and fulfilment pipeline is the non-trivial design: bundle products that need a buyer brief defer fulfilment. The webhook creates a pending intake, the buyer submits a brief, then the kit-generation task queues, and the result page polls a session-scoped verify endpoint whose signal resolution is ordered carefully to avoid stale-state races.
+In the Stripe and fulfilment pipeline, bundle products that need a buyer brief defer fulfilment. The webhook creates a pending intake, the buyer submits a brief, then the kit-generation task queues, and the result page polls a session-scoped verify endpoint whose signal resolution is ordered carefully to avoid stale-state races.
 
 ### Frontend platform
 
-Next.js 14 App Router, 139 routes, server-components-first, deliberately a thin shell: it holds no business logic and proxies all dynamic work to the FastAPI backend through a single config source of truth (113 route handlers rewrite the versioned API and CMS paths). On a compliance product, logic that drifts between two services is a correctness bug with legal weight, so the frontend owns presentation and routing only. Authentication is centralized in one `middleware.ts` gate that fails closed against a public allowlist, enforcing four zones (vendor, admin, government buyer or paid plan, and CSP). The paywall reads an HMAC-signed plan cookie so entitlement cannot be forged client-side, while the heaviest entitlement is still confirmed server-side. One detail that reads as real engineering: `/csp` is matched exactly rather than by prefix, because a naive `startsWith('/csp')` would have exposed `/csp/dashboard` to unauthenticated users. JWT refresh is transparent on 401, and real-time verification notifications run over socket.io authenticated with a short-lived WS token, so the long-lived JWT never touches the handshake.
+Next.js 14 App Router, 139 routes, server-components-first, deliberately a thin shell: it holds no business logic and proxies all dynamic work to the FastAPI backend through a single config source of truth (113 route handlers rewrite the versioned API and CMS paths). On a compliance product, logic that drifts between two services is a correctness bug with legal weight, so the frontend owns presentation and routing only. Authentication is centralized in one `middleware.ts` gate that fails closed against a public allowlist, enforcing four zones (vendor, admin, government buyer or paid plan, and CSP). The paywall reads an HMAC-signed plan cookie so entitlement cannot be forged client-side, while the heaviest entitlement is still confirmed server-side. `/csp` is matched exactly rather than by prefix, so the public page cannot open up the authenticated routes beneath it. JWT refresh is transparent on 401, and real-time verification notifications run over socket.io authenticated with a short-lived WS token, so the long-lived JWT never touches the handshake.
 
 ### Deployment
 
@@ -42,7 +42,7 @@ Python 3.11, FastAPI, Pydantic v2, PostgreSQL 15 with SQLAlchemy 2.0 and Alembic
 
 **Making evidence trustworthy without asking anyone to trust Booppa.** The three-layer model (content hash, hash-chained log, public on-chain anchor) makes verification independent of the platform.
 
-**Blockchain cost against proof.** Idempotent anchoring skips duplicate gas, batch anchoring writes up to 100 hashes per transaction, and testnet is the default with mainnet on demand.
+**Blockchain cost against proof.** Idempotent anchoring skips duplicate gas, batch anchoring writes up to 100 hashes per transaction.
 
 **Using AI on sensitive compliance data safely.** A provider-agnostic router redacts PII and NRIC before any external call, with a heuristic fallback that runs with zero external calls.
 
@@ -50,7 +50,7 @@ Python 3.11, FastAPI, Pydantic v2, PostgreSQL 15 with SQLAlchemy 2.0 and Alembic
 
 ## Trade-offs and security
 
-The honest hardening items are the senior signal here. Anchoring uses a single hot-wallet key from Secrets Manager; on mainnet that key controls all anchoring, and the right path is KMS or HSM-backed signing with least privilege and rotation. Testnet anchors are not a durable guarantee, since testnets can reset, so a true immutability claim means anchoring to mainnet, batched to control gas. I name these before an interviewer does, because pre-empting them is itself the maturity the system is meant to show.
+Public anchoring trades cost for independence. Every on-chain write costs gas, so hashes are batched and duplicates are skipped, and only the hash goes on-chain, never the evidence itself. Verification then depends on a public ledger instead of on Booppa, which is the property buyers need.
 
 ## Scale
 

@@ -64,7 +64,7 @@ export default function Image() {
             {site.tagline}
           </div>
           <div style={{ color: muted, fontSize: 30 }}>
-            {`${site.name} · ${site.title} · ${site.location}`}
+            {`${site.name} · ${site.role} · ${site.location}`}
           </div>
         </div>
 

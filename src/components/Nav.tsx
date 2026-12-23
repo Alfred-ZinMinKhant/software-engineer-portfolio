@@ -17,7 +17,7 @@ export function Nav() {
         >
           <span>{site.name}</span>
           <span className="hidden text-sm text-faint transition-colors group-hover:text-brass sm:inline">
-            {site.role}
+            {site.navRole}
           </span>
         </Link>
 
