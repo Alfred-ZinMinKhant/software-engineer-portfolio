@@ -115,7 +115,7 @@ export const skillGroups: SkillGroup[] = [
   {
     label: "Backend",
     items:
-      "Node.js/Express, FastAPI, Django/DRF, .NET/Entity Framework, Laravel, Celery, REST and GraphQL",
+      "Node.js/Express, FastAPI, Django/DRF, .NET/Entity Framework, Laravel, Celery, REST APIs",
   },
   {
     label: "Frontend",
@@ -135,7 +135,7 @@ export const skillGroups: SkillGroup[] = [
   {
     label: "Cloud & DevOps",
     items:
-      "AWS (ECS, Lambda, S3, CDK, Secrets Manager), GCP, Docker, Kubernetes, GitHub Actions, Cloudflare",
+      "AWS (ECS, Lambda, S3, CDK, Secrets Manager), GCP, Docker, GitHub Actions, Cloudflare",
   },
   {
     label: "AI",
