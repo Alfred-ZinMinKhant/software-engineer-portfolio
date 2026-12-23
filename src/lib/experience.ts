@@ -47,30 +47,6 @@ export const roles: Role[] = [
     tier: "flagship",
   },
   {
-    org: "Booppa Smart Care LLC",
-    title: "Technical Lead (Freelance)",
-    period: "Dec 2025 to Jun 2026",
-    location: "Singapore (Remote)",
-    summary:
-      "As the sole technical lead, I architected and built a production multi-tenant compliance-evidence SaaS spanning a FastAPI backend (58 routers, 70+ services), a 139-route Next.js frontend, a Polygon smart contract, AI classification, Stripe payments, and AWS infrastructure.",
-    bullets: [
-      "Designed a tamper-evidence system combining a deterministic SHA-256 content hash, a hash-chained audit log, and on-chain anchoring through a custom Polygon smart contract, so a buyer can verify evidence without trusting Booppa.",
-      "Built a provider-agnostic AI classification layer (Anthropic, OpenAI, DeepSeek, Ollama) for PII and policy analysis, redacting sensitive data before any external model call, with a heuristic fallback that makes no external calls.",
-      "Engineered a race-resistant Stripe checkout-to-fulfilment pipeline on asynchronous Celery and Redis workers for scanning, PDF generation, S3 upload, and anchoring.",
-      "Delivered a hardened Next.js frontend with three middleware-enforced auth zones, HMAC-signed paywall cookies, and JWT-refresh rotation, on AWS ECS Fargate behind a Cloudflare Tunnel.",
-    ],
-    stack: [
-      "FastAPI",
-      "PostgreSQL",
-      "Celery",
-      "Solidity",
-      "Next.js",
-      "Stripe",
-      "AWS ECS",
-    ],
-    tier: "flagship",
-  },
-  {
     org: "Freelance",
     title: "Blockchain / Full-Stack Developer",
     period: "2024 to 2025",

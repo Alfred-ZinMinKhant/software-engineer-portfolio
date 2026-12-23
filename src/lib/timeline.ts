@@ -67,13 +67,12 @@ export const timeline: TimelineEntry[] = [
     title: "Full Stack Developer, Tech & Innovation",
     org: "Issara Institute, Bangkok",
     summary:
-      "On a small engineering team, I set technical direction and run design reviews across three enterprise products: ILM, Cascade, and the Issara Authorizer identity gateway. I also planned and lead the migration of the legacy Django backend into Cascade. Alongside this I architected and built Booppa, a blockchain-backed compliance SaaS, as a freelance technical lead.",
+      "On a small engineering team, I set technical direction and run design reviews across three enterprise products: ILM, Cascade, and the Issara Authorizer identity gateway. I also planned and lead the migration of the legacy Django backend into Cascade.",
     highlights: [
       "Lead a four-developer migration from Django to Node.js and TypeScript",
       "Owned identity, backend architecture, and legacy modernization across 3 products",
-      "Architected Booppa, a compliance SaaS, solo as freelance technical lead",
     ],
-    stack: ["Node.js", "TypeScript", "Python", "Django", "PostgreSQL", "WorkOS", "AWS"],
+    stack: ["Node.js", "TypeScript", "Python", "Django", "MySQL", "WorkOS", "AWS"],
   },
   {
     marker: "Next",
