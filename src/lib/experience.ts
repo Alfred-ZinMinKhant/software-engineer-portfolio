@@ -49,7 +49,7 @@ export const roles: Role[] = [
   {
     org: "Freelance",
     title: "Blockchain / Full-Stack Developer",
-    period: "2024 to 2025",
+    period: "Jan 2025 to Jun 2025",
     location: "Remote (Germany-based company)",
     summary:
       "Designed and deployed Ethereum smart contracts for token transactions and on-chain data validation, with a Vue.js front end and Node.js services connected through Web3.js.",
