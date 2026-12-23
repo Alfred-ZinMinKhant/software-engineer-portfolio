@@ -58,6 +58,11 @@ export default function ResumePage() {
                   {role.title}
                 </span>
                 <span className="ml-2 text-brass">{role.org}</span>
+                {role.promotedFrom && (
+                  <span className="mt-1 block text-sm text-muted">
+                    Promoted from {role.promotedFrom.title} ({role.promotedFrom.period})
+                  </span>
+                )}
               </div>
               <span className="shrink-0 font-mono text-xs text-faint">
                 {role.period}

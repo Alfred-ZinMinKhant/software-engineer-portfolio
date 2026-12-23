@@ -38,6 +38,11 @@ export default function ExperiencePage() {
                     {role.title}
                   </h2>
                   <p className="mt-1 text-brass">{role.org}</p>
+                  {role.promotedFrom && (
+                    <p className="mt-1 text-sm text-muted">
+                      Promoted from {role.promotedFrom.title} ({role.promotedFrom.period})
+                    </p>
+                  )}
                 </div>
                 <div className="shrink-0 text-left sm:text-right">
                   <p className="font-mono text-xs text-faint">{role.period}</p>

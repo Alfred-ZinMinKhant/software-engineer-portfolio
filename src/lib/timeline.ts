@@ -67,7 +67,7 @@ export const timeline: TimelineEntry[] = [
     title: "Full Stack Developer, Tech & Innovation",
     org: "Issara Institute, Bangkok",
     summary:
-      "On a small engineering team, I set technical direction and run design reviews across three enterprise products: ILM, Cascade, and the Issara Authorizer identity gateway. I also planned and lead the migration of the legacy Django backend into Cascade.",
+      "Joined as a back end developer in July 2025 and was promoted to full stack developer in January 2026. On a small engineering team, I set technical direction and run design reviews across three enterprise products: ILM, Cascade, and the Issara Authorizer identity gateway. I also planned and lead the migration of the legacy Django backend into Cascade.",
     highlights: [
       "Lead a four-developer migration from Django to Node.js and TypeScript",
       "Owned identity, backend architecture, and legacy modernization across 3 products",

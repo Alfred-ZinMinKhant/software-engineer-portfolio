@@ -8,6 +8,8 @@ export type Role = {
   org: string;
   title: string;
   period: string;
+  // An earlier title at the same employer, shown under the current one.
+  promotedFrom?: { title: string; period: string };
   location: string;
   // Two or three sentences of context.
   summary: string;
@@ -22,7 +24,8 @@ export const roles: Role[] = [
   {
     org: "Issara Institute",
     title: "Full Stack Developer, Tech & Innovation",
-    period: "2025 to Present",
+    period: "Jan 2026 to Present",
+    promotedFrom: { title: "Back End Developer", period: "Jul 2025 to Jan 2026" },
     location: "Bangkok, Thailand",
     summary:
       "I lead backend, identity, and security work on a small engineering team, building and modernizing a multi-tenant labor-rights platform that covers 10,000+ suppliers and 500,000+ workers across Southeast Asia.",
